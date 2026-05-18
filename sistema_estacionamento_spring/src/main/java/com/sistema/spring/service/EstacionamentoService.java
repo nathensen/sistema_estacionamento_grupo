@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
 import com.sistema.spring.model.Ticket;
 import com.sistema.spring.model.Vaga;
 import com.sistema.spring.model.Veiculo;
@@ -39,30 +40,25 @@ public class EstacionamentoService {
                 break;
             }
         }
-
+    
         if (vagaLivre == null) {
             System.out.println("Não há vagas disponíveis.");
             return;
         }
-
+    
         Veiculo veiculo = new Veiculo(placa, modelo, cor);
-
+    
         vagaLivre.setOcupada(true);
-
-        Ticket ticket = new Ticket(
-                contadorTicket++,
-                veiculo,
-                vagaLivre,
-                LocalDateTime.now()
-        );
-
+    
+        Ticket ticket = new Ticket(veiculo, vagaLivre);
+    
         tickets.add(ticket);
-
-        System.out.println("Entrada registrada!");
+    
+        System.out.println("\n=== ENTRADA REGISTRADA ===");
+        System.out.println("Ticket: " + ticket.getId());
         System.out.println("Vaga: " + vagaLivre.getNumero());
         System.out.println("Hora entrada: " + ticket.getHoraEntrada());
     }
-
     public void registrarSaida(String placa) {
 
         for (Ticket ticket : tickets) {

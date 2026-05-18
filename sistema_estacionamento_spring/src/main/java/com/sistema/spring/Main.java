@@ -17,12 +17,12 @@ public class Main {
         do {
 
             System.out.println("\n===== SISTEMA DE ESTACIONAMENTO =====");
-            System.out.println("1 - Registrar entrada");
-            System.out.println("2 - Registrar saída");
-            System.out.println("3 - Listar vagas disponíveis");
-            System.out.println("4 - Consultar ticket");
-            System.out.println("5 - Cadastrar vaga");
-            System.out.println("6 - Listar veículos estacionados");
+            System.out.println("1 - Cadastrar vaga");
+            System.out.println("2 - Listar vagas disponíveis");
+            System.out.println("3 - Registrar entrada");
+            System.out.println("4 - Registrar saída");
+            System.out.println("5 - Listar veículos estacionados");
+            System.out.println("6 - Consultar ticket");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
 
@@ -32,6 +32,22 @@ public class Main {
             switch (opcao) {
 
                 case 1:
+
+                    System.out.print("Número da vaga: ");
+                    int numero = sc.nextInt();
+                    sc.nextLine();
+
+                    estacionamento.cadastrarVaga(numero);
+
+                    break;
+
+                case 2:
+
+                    estacionamento.listarVagasDisponiveis();
+
+                    break;
+
+                case 3:
 
                     System.out.print("Placa: ");
                     String placa = sc.nextLine();
@@ -46,7 +62,7 @@ public class Main {
 
                     break;
 
-                case 2:
+                case 4:
 
                     System.out.print("Digite a placa: ");
                     String placaSaida = sc.nextLine();
@@ -55,33 +71,19 @@ public class Main {
 
                     break;
 
-                case 3:
-
-                    estacionamento.listarVagasDisponiveis();
-
-                    break;
-
-                case 4:
-
-                    System.out.print("Digite o ID do ticket: ");
-                    int id = sc.nextInt();
-
-                    estacionamento.consultarTicket(id);
-
-                    break;
-
                 case 5:
 
-                    System.out.print("Número da vaga: ");
-                    int numero = sc.nextInt();
-
-                    estacionamento.cadastrarVaga(numero);
+                    estacionamento.listarVeiculosEstacionados();
 
                     break;
 
                 case 6:
 
-                    estacionamento.listarVeiculosEstacionados();
+                    System.out.print("Digite o ID do ticket: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    estacionamento.consultarTicket(id);
 
                     break;
 

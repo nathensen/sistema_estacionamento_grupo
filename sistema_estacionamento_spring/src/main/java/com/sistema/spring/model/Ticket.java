@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 
 public class Ticket {
 
+    private static int contador = 1;
+
     private int id;
     private Veiculo veiculo;
     private Vaga vaga;
@@ -11,11 +13,12 @@ public class Ticket {
     private LocalDateTime horaSaida;
     private double valor;
 
-    public Ticket(int id, Veiculo veiculo, Vaga vaga, LocalDateTime horaEntrada) {
-        this.id = id;
+    public Ticket(Veiculo veiculo, Vaga vaga) {
+
+        this.id = contador++;
         this.veiculo = veiculo;
         this.vaga = vaga;
-        this.horaEntrada = horaEntrada;
+        this.horaEntrada = LocalDateTime.now();
     }
 
     public int getId() {
